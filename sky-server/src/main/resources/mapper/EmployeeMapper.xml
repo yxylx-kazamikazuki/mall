@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.EmployeeMapper">
+<!--添加员工-->
+    <insert id="insertEmployee">
+        insert into employee(name,username,password,phone,sex,id_number,status,create_time,update_time,create_user,update_user)
+        values (#{name},#{username},#{password},#{phone},#{sex},#{idNumber},#{status},#{createTime},#{updateTime},#{createUser},#{updateUser})
+    </insert>
+
+    <!--分页查询-->
+    <select id="intselectEmployeeLimit" resultType="com.sky.entity.Employee">
+        select * from employee
+        <if test="name!=null and name!=''">
+            where name like concat('%',#{name},'%')
+        </if>
+        limit #{page},#{pageSize}
+    </select>
+
+    <!--查询总个数-->
+    <select id="intselectEmployeeCount" resultType="integer">
+        select count(*) from employee
+    </select>
+
+    <!--根据id更新员工信息-->
+    <update id="update" parameterType="Employee">
+        update employee
+        <set>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="username != null">
+                username = #{username},
+            </if>
+            <if test="password != null">
+                password = #{password},
+            </if>
+            <if test="phone != null">
+                phone = #{phone},
+            </if>
+            <if test="sex != null">
+                sex = #{sex},
+            </if>
+            <if test="idNumber != null">
+                id_number = #{idNumber},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+            <if test="createUser != null">
+                create_user = #{createUser},
+            </if>
+            update_time = #{updateTime},
+            update_user = #{updateUser}
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--根据id查询员工-->
+    <select id="selectEmployeeById" resultType="Employee">
+        select id, name, username, password, phone, sex, id_number, status, create_time, update_time, create_user, update_user from employee where id = #{id}
+    </select>
+
+</mapper>

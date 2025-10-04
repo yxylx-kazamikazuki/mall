@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.CategoryMapper">
+    <!--新增分类-->
+    <insert id="addCategory">
+        insert into category(type,name,sort,status,create_time,update_time,create_user,update_user)
+        values (#{type},#{name},#{sort},#{status},#{createTime},#{updateTime},#{createUser},#{updateUser})
+    </insert>
+
+    <!--查询总个数-->
+    <select id="getCategoryCount" resultType="long">
+        select count(*) from category
+    </select>
+
+    <!--根据type查询该类型下的个数-->
+    <select id="getCountByType" resultType="long">
+        select count(type) from category where type = #{type}
+    </select>
+
+    <!--分页分类查询-->
+    <select id="selectLimit" resultType="com.sky.entity.Category">
+        select id,type,name,sort,status,create_time,update_time,create_user,update_user
+        from category
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%',#{name},'%')
+            </if>
+            <if test="type != null">
+                and type = #{type}
+            </if>
+        </where>
+        order by sort asc , create_time desc
+        limit #{start},#{pageSize}
+    </select>
+
+    <!--根据id修改数据-->
+    <update id="update">
+        update category
+        <set>
+            <if test="type != null">
+                type = #{type},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="sort != null">
+                sort = #{sort},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+            <if test="createUser != null">
+                create _user = #{createUser},
+            </if>
+            update_time = #{updateTime},
+            update_user = #{updateUser}
+        </set>
+        where id = #{id}
+
+    </update>
+    <select id="selectByType" resultType="com.sky.entity.Category">
+        select id,type,name,sort,status,create_time,update_time,create_user,update_user
+        from category
+        <where>
+            status = 1
+            <if test="type != null">
+                and type = #{type}
+            </if>
+        </where>
+        order by sort asc , create_time desc
+    </select>
+</mapper>

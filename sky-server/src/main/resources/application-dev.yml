@@ -1,0 +1,18 @@
+sky:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: sky_take_out
+    username: root
+    password: hml5201314
+  #配置redis数据原
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 10
+  #微信小程序
+  wechat:
+    appid: wxd12ec46b10b76347
+    secret: 245bdc30d5cdb0e104e977eab9026b3a
